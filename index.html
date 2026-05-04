@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Investiție Robot Cafea — YAM Romania</title>
+<link rel="icon" type="image/svg+xml" href="/upgrade-your-business/yam-favicon.svg">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '743245558545108');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=743245558545108&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TLNPGVGM');</script>
+<!-- End Google Tag Manager -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "v5huwijf83");
+</script>
+<!-- End Microsoft Clarity -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root {
+  --navy: #141469;
+  --navy-mid: #272464;
+  --navy-light: #3a3580;
+  --navy-surface: #1B1F6E;
+  --yellow: #FFE04F;
+  --yellow-bright: #FFD000;
+  --yellow-pale: #FFF7D6;
+  --yellow-glow: rgba(255, 224, 79, 0.12);
+  --white: #FFFFFF;
+  --cream: #FEFCF4;
+  --bg: #F8F7FF;
+  --border: rgba(20, 20, 105, 0.08);
+  --text: #1a1a2e;
+  --text-l: #5a5a72;
+  --text-muted: #8888A0;
+  --profit-green: #22C55E;
+  --profit-green-pale: #DCFCE7;
+  --danger: #EF4444;
+  --danger-pale: #FEE2E2;
+  --orange: #F59E0B;
+  --orange-pale: #FEF3C7;
+  --r: 16px;
+  --r-sm: 10px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+h1,h2,h3,h4,h5 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ===== HERO HEADER ===== */
+.calc-hero {
+  background: var(--navy);
+  padding: 48px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.calc-hero::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  right: -150px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 60px solid rgba(255, 224, 79, 0.04);
+  pointer-events: none;
+}
+.calc-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 45px solid rgba(255, 224, 79, 0.03);
+  pointer-events: none;
+}
+.calc-hero-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+.calc-hero-logo img { height: 34px; }
+.calc-hero-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  background: var(--yellow-glow);
+  border: 1px solid rgba(255, 224, 79, 0.25);
+  color: var(--yellow);
+  border-radius: 50px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.calc-hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--white);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+.calc-hero h1 em {
+  color: var(--yellow);
+  font-style: normal;
+}
+.calc-hero p {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== WRAPPER ===== */
+.calc-wrapper {
+  max-width: 1140px;
+  margin: -32px auto 0;
+  padding: 0 24px 60px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ===== PANELS ===== */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* ===== PANEL SHARED ===== */
+.panel {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(20, 20, 105, 0.06);
+}
+.panel-head {
+  padding: 22px 28px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.panel-head-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--navy);
+  color: var(--yellow);
+}
+.panel-head h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.panel-body { padding: 24px 28px 28px; }
+
+/* ===== CUSTOM RANGE SLIDER ===== */
+.slider-group { margin-bottom: 28px; }
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.slider-label span {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.slider-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--yellow-pale);
+  padding: 4px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 224, 79, 0.3);
+}
+
+/* Native range styled */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(20, 20, 105, 0.06);
+  border-radius: 4px;
+  outline: none;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  background: var(--yellow);
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+  margin-top: -9px;
+  box-shadow: 0 2px 8px rgba(20, 20, 105, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+}
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(20, 20, 105, 0.06);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--yellow);
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(20, 20, 105, 0.2);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--navy);
+}
+
+.slider-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ===== INPUTS ===== */
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.input-row label {
+  font-size: 0.85rem;
+  color: var(--text-l);
+  flex: 1;
+}
+.input-field {
+  width: 120px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--navy);
+  text-align: right;
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--yellow-bright);
+  box-shadow: 0 0 0 3px var(--yellow-glow);
+}
+
+/* ===== RESULT ROWS ===== */
+.result-block { margin-top: 20px; }
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(20, 20, 105, 0.06);
+}
+.result-row:last-child { border-bottom: none; }
+.result-row .rl { font-size: 0.85rem; color: var(--text-l); }
+.result-row .rv {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy);
+  transition: opacity 0.2s;
+}
+
+/* ===== BIG RESULT BLOCK ===== */
+.big-result {
+  margin-top: 20px;
+  padding: 22px 24px;
+  border-radius: var(--r);
+  text-align: center;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s var(--ease);
+}
+.big-result::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 20px solid rgba(255, 224, 79, 0.06);
+  pointer-events: none;
+}
+.big-result-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+.big-result-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s var(--ease);
+}
+.big-result.profit-positive {
+  background: var(--navy);
+}
+.big-result.profit-negative {
+  background: var(--danger);
+}
+.big-result.profit-negative .big-result-label { color: rgba(255,255,255,0.7); }
+
+/* ===== METRIC CARDS ===== */
+.metric-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.mcard {
+  padding: 18px 16px;
+  border-radius: var(--r);
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: transform 0.2s var(--ease);
+}
+.mcard:hover { transform: translateY(-1px); }
+.mcard-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.mcard-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  transition: opacity 0.2s;
+}
+.mcard.recovery { background: var(--yellow-pale); border-color: rgba(255, 224, 79, 0.3); }
+.mcard.recovery .mcard-label { color: var(--navy-mid); }
+.mcard.recovery .mcard-value { color: var(--navy); }
+.mcard.positive { background: #F0FFF4; border-color: rgba(34, 197, 94, 0.15); }
+.mcard.positive .mcard-label { color: var(--profit-green); }
+.mcard.positive .mcard-value { color: var(--profit-green); }
+.mcard.negative { background: var(--danger-pale); border-color: rgba(239, 68, 68, 0.15); }
+.mcard.negative .mcard-label { color: var(--danger); }
+.mcard.negative .mcard-value { color: var(--danger); }
+
+/* ===== ADVANCED ===== */
+.advanced-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  margin: 12px 0;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy-light);
+  transition: color 0.2s;
+}
+.advanced-toggle:hover { color: var(--navy); }
+.advanced-toggle svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease);
+}
+.advanced-toggle.open svg {
+  transform: rotate(180deg);
+}
+.advanced-fields {
+  padding: 18px 20px;
+  background: var(--cream);
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  display: none;
+}
+.advanced-fields.visible {
+  display: block;
+}
+.advanced-fields .input-row { margin-bottom: 10px; }
+.advanced-fields .input-row:last-of-type { margin-bottom: 0; }
+.advanced-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* ===== SCENARIOS TABLE ===== */
+.scenarios {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(20, 20, 105, 0.06);
+}
+.scenarios-head {
+  background: var(--navy-mid);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.scenarios-head::before {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 30px solid rgba(255, 224, 79, 0.04);
+  pointer-events: none;
+}
+.scenarios-head-icon {
+  width: 36px; height: 36px;
+  background: var(--yellow-glow);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.scenarios-head h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.scenarios-head p {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  margin-left: auto;
+}
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: 14px 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+  white-space: nowrap;
+}
+thead th:first-child { text-align: left; }
+tbody td {
+  padding: 13px 20px;
+  text-align: right;
+  border-bottom: 1px solid rgba(20, 20, 105, 0.03);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.84rem;
+  color: var(--text-l);
+  white-space: nowrap;
+}
+tbody td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+}
+tbody tr { transition: background 0.2s; }
+tbody tr:hover { background: rgba(20, 20, 105, 0.02); }
+tbody tr.active {
+  background: var(--yellow-pale);
+}
+tbody tr.active td {
+  font-weight: 600;
+  color: var(--navy);
+}
+.val-pos { color: var(--profit-green) !important; font-weight: 600 !important; }
+.val-neg { color: var(--danger) !important; font-weight: 600 !important; }
+
+/* ===== FOOTER CTA ===== */
+.calc-cta {
+  margin-top: 32px;
+  background: var(--navy);
+  border-radius: var(--r-lg);
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.calc-cta::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 79, 0.06), transparent 70%);
+  pointer-events: none;
+}
+.calc-cta p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.calc-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 36px;
+  background: var(--yellow);
+  color: var(--navy);
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 60px;
+  transition: all 0.35s var(--ease);
+  box-shadow: 0 4px 20px rgba(255, 224, 79, 0.25);
+  position: relative;
+  z-index: 1;
+}
+.calc-cta a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255, 224, 79, 0.4);
+}
+
+/* ===== CHART SECTION ===== */
+.chart-section {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(20, 20, 105, 0.06);
+  margin-bottom: 24px;
+}
+.chart-head {
+  background: var(--navy);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.chart-head::before {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 30px solid rgba(255, 224, 79, 0.04);
+  pointer-events: none;
+}
+.chart-head-icon {
+  width: 36px; height: 36px;
+  background: var(--yellow-glow);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.chart-head h2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.chart-body {
+  padding: 24px 28px 28px;
+}
+.chart-container {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+.chart-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.chart-kpi {
+  padding: 14px 12px;
+  border-radius: var(--r-sm);
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--cream);
+}
+.chart-kpi-icon { font-size: 1.1rem; margin-bottom: 4px; }
+.chart-kpi-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.chart-kpi-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.chart-no-recovery {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+.btn-pdf, .btn-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--navy);
+  transition: all 0.25s var(--ease);
+}
+.btn-pdf {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn-pdf:hover {
+  background: var(--navy-mid);
+  box-shadow: 0 4px 16px rgba(20, 20, 105, 0.2);
+}
+.btn-share {
+  background: var(--white);
+  color: var(--navy);
+}
+.btn-share:hover {
+  background: var(--cream);
+  box-shadow: 0 4px 16px rgba(20, 20, 105, 0.1);
+}
+.btn-share.copied {
+  background: var(--profit-green);
+  border-color: var(--profit-green);
+  color: var(--white);
+}
+
+/* ===== LEAD MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 105, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.visible { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  width: 420px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(20, 20, 105, 0.3);
+  overflow: hidden;
+}
+.modal-head {
+  background: var(--navy);
+  padding: 24px 28px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.modal-head::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  border: 25px solid rgba(255, 224, 79, 0.05);
+  pointer-events: none;
+}
+.modal-head h3 {
+  font-size: 1.1rem;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+.modal-head p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+}
+.modal-body { padding: 24px 28px 28px; }
+.modal-field { margin-bottom: 16px; }
+.modal-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.modal-field label .opt {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+.modal-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--navy);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.modal-field input:focus {
+  outline: none;
+  border-color: var(--yellow-bright);
+  box-shadow: 0 0 0 3px var(--yellow-glow);
+}
+.modal-field input.invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.modal-submit {
+  flex: 1;
+  padding: 12px 20px;
+  background: var(--yellow);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s var(--ease);
+}
+.modal-submit:hover { background: var(--yellow-bright); }
+.modal-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+.modal-cancel {
+  padding: 12px 20px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-l);
+  cursor: pointer;
+}
+.modal-cancel:hover { background: var(--cream); }
+
+/* ===== HIDDEN PDF TEMPLATE ===== */
+#pdf-export-container {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 794px;
+  min-height: 1123px;
+  background: #fff;
+  z-index: -1;
+}
+.pdf-header {
+  background: var(--navy);
+  padding: 40px 48px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.pdf-header::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  border: 40px solid rgba(255,224,79,0.05);
+  pointer-events: none;
+}
+.pdf-header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 30px solid rgba(255,224,79,0.04);
+  pointer-events: none;
+}
+.pdf-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+.pdf-logo { display: flex; align-items: center; gap: 12px; }
+.pdf-logo-badge {
+  padding: 4px 12px;
+  background: var(--yellow-glow);
+  border: 1px solid rgba(255,224,79,0.2);
+  border-radius: 50px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pdf-date {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  font-family: 'DM Mono', monospace;
+}
+.pdf-header-title {
+  margin-top: 28px;
+  position: relative;
+  z-index: 2;
+}
+.pdf-header-title h1 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.pdf-header-title h1 span { color: var(--yellow); }
+.pdf-header-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+}
+.pdf-stripe { height: 5px; background: var(--yellow); }
+.pdf-body { padding: 36px 48px; }
+.pdf-params {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.pdf-param-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--yellow);
+  display: inline-block;
+}
+.pdf-param-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(20,20,105,0.06);
+}
+.pdf-param-row:last-child { border-bottom: none; }
+.pdf-param-row .k { font-size: 0.8rem; color: var(--text-l); }
+.pdf-param-row .v {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+.pdf-result-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 8px 0 32px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(20,20,105,0.08);
+}
+.pdf-result-left {
+  background: var(--navy);
+  padding: 28px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pdf-result-left::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 18px solid rgba(255,224,79,0.06);
+  pointer-events: none;
+}
+.pdf-result-right {
+  background: var(--navy-mid);
+  padding: 28px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pdf-result-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+.pdf-result-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+.pdf-result-sub {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+.pdf-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.pdf-kpi {
+  padding: 18px 14px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.pdf-kpi.yellow-bg { background: var(--yellow-pale); border-color: rgba(255,224,79,0.3); }
+.pdf-kpi.green-bg { background: #DCFCE7; border-color: rgba(34,197,94,0.15); }
+.pdf-kpi-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.pdf-kpi.yellow-bg .pdf-kpi-label { color: var(--navy-mid); }
+.pdf-kpi.green-bg .pdf-kpi-label { color: #22C55E; }
+.pdf-kpi-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.pdf-kpi.yellow-bg .pdf-kpi-value { color: var(--navy); }
+.pdf-kpi.green-bg .pdf-kpi-value { color: #22C55E; }
+.pdf-chart-title, .pdf-table-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--yellow);
+  display: inline-block;
+}
+.pdf-chart-img {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 32px;
+}
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.pdf-table thead th {
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: right;
+}
+.pdf-table thead th:first-child { text-align: left; }
+.pdf-table tbody td {
+  padding: 10px 16px;
+  font-size: 0.78rem;
+  text-align: right;
+  border-bottom: 1px solid rgba(20,20,105,0.04);
+  font-family: 'DM Mono', monospace;
+  color: var(--text-l);
+}
+.pdf-table tbody td:first-child {
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: var(--navy);
+}
+.pdf-table tbody tr.active { background: var(--yellow-pale); }
+.pdf-table tbody tr.active td { color: var(--navy); font-weight: 600; }
+.pdf-table .pos { color: #22C55E; font-weight: 600; }
+.pdf-table .neg { color: #EF4444; font-weight: 600; }
+.pdf-footer {
+  padding: 16px 48px;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+.pdf-footer-left {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  max-width: 400px;
+  line-height: 1.5;
+}
+.pdf-footer-url {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+  text-align: right;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .calc-hero { padding: 36px 20px 44px; }
+  .calc-wrapper { padding: 0 16px 40px; }
+  .panel-body { padding: 20px; }
+  .panel-head { padding: 18px 20px 14px; }
+  thead th, tbody td { padding: 10px 12px; font-size: 0.72rem; }
+  .metric-cards { grid-template-columns: 1fr 1fr 1fr; }
+  .big-result-value { font-size: 1.8rem; }
+  .mcard-value { font-size: 1.2rem; }
+  .chart-kpis { grid-template-columns: 1fr 1fr; }
+  .chart-container { height: 250px; }
+  .action-buttons { flex-direction: column; align-items: center; }
+  .btn-pdf, .btn-share { width: 100%; max-width: 280px; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TLNPGVGM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- HERO -->
+<div class="calc-hero">
+  <div class="calc-hero-logo">
+    <img src="/upgrade-your-business/yam-logo-nav.svg" alt="YAM" height="34">
+    <span class="calc-hero-badge">Calculator Investiție</span>
+  </div>
+  <h1>Simulează-ți investiția într-un <em>robot de cafea</em></h1>
+  <p>Setează cât investești și câte cafele vinzi. Calculatorul face restul — instant, fără surprize.</p>
+</div>
+
+<div class="calc-wrapper">
+
+  <!-- PANELS -->
+  <div class="panels">
+
+    <!-- LEFT: INVESTIȚIA TA -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-icon">💰</div>
+        <h2>Investiția ta</h2>
+      </div>
+      <div class="panel-body">
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Cât investești la început?</span>
+            <span class="slider-value" id="upfront-display">€15.000</span>
+          </div>
+          <input type="range" id="upfront-slider" min="15000" max="30000" step="500" value="15000">
+          <div class="slider-range"><span>€15.000</span><span>€30.000</span></div>
+        </div>
+
+        <div class="big-result" id="total-lunar-block">
+          <div class="big-result-label">Abonament lunar</div>
+          <div class="big-result-value" id="total-lunar-display">€1.707</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CÂT CÂȘTIGI -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-icon">☕</div>
+        <h2>Cât câștigi</h2>
+      </div>
+      <div class="panel-body">
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Câte băuturi vinzi pe zi?</span>
+            <span class="slider-value" id="bauturi-display">100</span>
+          </div>
+          <input type="range" id="bauturi-slider" min="10" max="300" step="5" value="100">
+          <div class="slider-range"><span>10</span><span>300</span></div>
+        </div>
+
+        <div class="input-row">
+          <label>Preț mediu per băutură (cu TVA)</label>
+          <input type="number" class="input-field" id="pret-bautura" value="2.00" step="0.10" min="0.50" max="20">
+        </div>
+
+        <button class="advanced-toggle" id="advanced-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          Personalizează costurile
+        </button>
+        <div class="advanced-fields" id="advanced-fields">
+          <div class="input-row"><label>Zile lucrătoare / lună</label><input type="number" class="input-field" id="zile-luna" value="30" min="1" max="31"></div>
+          <div class="input-row"><label>TVA (%)</label><input type="number" class="input-field" id="tva-pct" value="21" min="0" max="50"></div>
+          <div class="input-row"><label>Cost materie primă (% din venit)</label><input type="number" class="input-field" id="cogs-pct" value="15" min="0" max="100"></div>
+          <div class="input-row"><label>Chirie locație / lună (€)</label><input type="number" class="input-field" id="chirie" value="0" min="0"></div>
+          <div class="input-row"><label>Utilități / lună (€)</label><input type="number" class="input-field" id="utilitati" value="0" min="0"></div>
+          <div class="input-row"><label>Cost alimentare / curățenie (€)</label><input type="number" class="input-field" id="angajati" value="0" min="0"></div>
+          <p class="advanced-note">Valorile implicite sunt pre-completate pentru un punct de vânzare standard.</p>
+        </div>
+
+        <div class="result-block">
+          <div class="result-row"><span class="rl">Venit net / lună</span><span class="rv" id="venit-display">€5.042</span></div>
+          <div class="result-row"><span class="rl">Costuri totale / lună</span><span class="rv" id="costuri-display">€3.968</span></div>
+        </div>
+
+        <div class="big-result profit-positive" id="profit-block">
+          <div class="big-result-label">EBITDA / lună</div>
+          <div class="big-result-value" id="profit-display">€1.075</div>
+        </div>
+
+        <div class="metric-cards">
+          <div class="mcard recovery" id="mcard-recuperare"><div class="mcard-label">Recuperare investiție</div><div class="mcard-value" id="recuperare-display">14 luni</div></div>
+          <div class="mcard positive" id="mcard-breakeven"><div class="mcard-label">Break-even</div><div class="mcard-value" id="breakeven-display">72 băuturi/zi</div></div>
+          <div class="mcard recovery" id="mcard-profit5"><div class="mcard-label">EBITDA total / an</div><div class="mcard-value" id="profit5-display">€49.500</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-section" id="chart-section">
+    <div class="chart-head">
+      <div class="chart-head-icon">📈</div>
+      <h2>Evoluția profitului tău pe 5 ani</h2>
+    </div>
+    <div class="chart-body">
+      <div class="chart-container" id="chart-container">
+        <canvas id="profitChart"></canvas>
+      </div>
+      <div class="chart-no-recovery" id="chart-no-recovery">
+        Cu acest volum de vânzări, investiția nu se recuperează în 5 ani.
+      </div>
+      <div class="chart-kpis" id="chart-kpis">
+        <div class="chart-kpi"><div class="chart-kpi-icon">💰</div><div class="chart-kpi-label">Investiție inițială</div><div class="chart-kpi-value" id="kpi-investitie">€15.000</div></div>
+        <div class="chart-kpi"><div class="chart-kpi-icon">📊</div><div class="chart-kpi-label">EBITDA / lună</div><div class="chart-kpi-value" id="kpi-profit-lunar">€1.375</div></div>
+        <div class="chart-kpi"><div class="chart-kpi-icon">⏱️</div><div class="chart-kpi-label">Break-even</div><div class="chart-kpi-value" id="kpi-breakeven">Luna 11</div></div>
+        <div class="chart-kpi"><div class="chart-kpi-icon">🎯</div><div class="chart-kpi-label">EBITDA total 5 ani</div><div class="chart-kpi-value" id="kpi-profit-total">€67.500</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIOS -->
+  <div class="scenarios">
+    <div class="scenarios-head">
+      <div class="scenarios-head-icon">📊</div>
+      <h2>Scenarii rapide</h2>
+      <p>Bazate pe setările tale actuale</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Băuturi / zi</th>
+          <th>Venit net / lună</th>
+          <th>Costuri totale / lună</th>
+          <th>EBITDA / lună</th>
+          <th>Recuperare investiție</th>
+        </tr></thead>
+        <tbody id="scenarios-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-buttons">
+    <button class="btn-pdf" id="btn-pdf" onclick="exportPDF()">📄 Descarcă PDF</button>
+    <button class="btn-share" id="btn-share" onclick="copyShareLink()">🔗 Copiază Link</button>
+  </div>
+
+  <!-- CTA -->
+  <div class="calc-cta">
+    <p>Numerele de mai sus sunt estimative. Programează o discuție pentru o simulare personalizată.</p>
+    <a href="https://robonnement.typeform.com/to/pkIUmh3n" target="_blank" rel="noopener">Programează o discuție →</a>
+  </div>
+
+</div>
+
+<!-- LEAD CAPTURE MODAL -->
+<div class="modal-overlay" id="lead-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Primești simularea pe email</h3>
+      <p>Completează datele tale pentru a descărca raportul</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>Nume complet *</label>
+        <input type="text" id="lead-name" placeholder="Ex: Ion Popescu" required>
+      </div>
+      <div class="modal-field">
+        <label>Email *</label>
+        <input type="email" id="lead-email" placeholder="Ex: ion@firma.ro" required>
+      </div>
+      <div class="modal-field">
+        <label>Telefon <span class="opt">(opțional)</span></label>
+        <input type="tel" id="lead-phone" placeholder="Ex: 0740 123 456">
+      </div>
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="closeModal()">Anulează</button>
+        <button class="modal-submit" id="modal-submit-btn" onclick="submitLead()">Continuă →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HIDDEN PDF TEMPLATE -->
+<div id="pdf-export-container">
+  <div class="pdf-header">
+    <div class="pdf-header-top">
+      <div class="pdf-logo">
+        <span style="font-family:'Outfit',sans-serif;font-weight:900;font-size:1.4rem;color:#FFE04F;letter-spacing:0.05em;">YAM</span>
+        <span class="pdf-logo-badge">Raport Simulare</span>
+      </div>
+      <div class="pdf-date" id="pdf-date"></div>
+    </div>
+    <div class="pdf-header-title">
+      <h1>Simulare Investiție</h1>
+      <div class="pdf-header-subtitle">Raport personalizat pentru <strong id="pdf-client-name"></strong></div>
+    </div>
+  </div>
+  <div class="pdf-stripe"></div>
+  <div class="pdf-body">
+    <div class="pdf-params">
+      <div class="pdf-param-block">
+        <div class="pdf-param-label">💰 Parametri Investiție</div>
+        <div class="pdf-param-row"><span class="k">Avans total</span><span class="v" id="pdf-avans"></span></div>
+        <div class="pdf-param-row"><span class="k" style="font-weight:700;color:var(--navy)">Abonament lunar</span><span class="v" id="pdf-total-lunar" style="font-weight:700;font-size:1rem"></span></div>
+      </div>
+      <div class="pdf-param-block">
+        <div class="pdf-param-label">☕ Parametri Vânzări</div>
+        <div class="pdf-param-row"><span class="k">Băuturi vândute / zi</span><span class="v" id="pdf-bauturi"></span></div>
+        <div class="pdf-param-row"><span class="k">Preț mediu (cu TVA)</span><span class="v" id="pdf-pret"></span></div>
+        <div class="pdf-param-row"><span class="k">Zile lucrătoare / lună</span><span class="v" id="pdf-zile"></span></div>
+        <div class="pdf-param-row"><span class="k">Cost materie primă</span><span class="v" id="pdf-cogs"></span></div>
+        <div class="pdf-param-row"><span class="k">Costuri operaționale / lună</span><span class="v" id="pdf-costuri-op"></span></div>
+      </div>
+    </div>
+    <div class="pdf-result-banner">
+      <div class="pdf-result-left">
+        <div class="pdf-result-label">Abonament lunar</div>
+        <div class="pdf-result-value" id="pdf-banner-lunar"></div>
+        <div class="pdf-result-sub">leasing + service</div>
+      </div>
+      <div class="pdf-result-right">
+        <div class="pdf-result-label">EBITDA / lună</div>
+        <div class="pdf-result-value" id="pdf-banner-ebitda"></div>
+        <div class="pdf-result-sub">după toate costurile</div>
+      </div>
+    </div>
+    <div class="pdf-kpis">
+      <div class="pdf-kpi yellow-bg">
+        <div class="pdf-kpi-label">Recuperare investiție</div>
+        <div class="pdf-kpi-value" id="pdf-kpi-recuperare"></div>
+      </div>
+      <div class="pdf-kpi green-bg">
+        <div class="pdf-kpi-label">Break-even</div>
+        <div class="pdf-kpi-value" id="pdf-kpi-breakeven"></div>
+      </div>
+      <div class="pdf-kpi yellow-bg">
+        <div class="pdf-kpi-label">EBITDA total / an</div>
+        <div class="pdf-kpi-value" id="pdf-kpi-anual"></div>
+      </div>
+    </div>
+    <div>
+      <div class="pdf-chart-title">📈 Evoluția profitului cumulat — 60 luni</div>
+      <img class="pdf-chart-img" id="pdf-chart-img" src="" alt="Grafic profit">
+    </div>
+    <div>
+      <div class="pdf-table-title">📊 Scenarii la diferite volume</div>
+      <table class="pdf-table">
+        <thead><tr>
+          <th>Băuturi / zi</th>
+          <th>Venit net / lună</th>
+          <th>Costuri / lună</th>
+          <th>EBITDA / lună</th>
+          <th>Recuperare</th>
+        </tr></thead>
+        <tbody id="pdf-scenarios-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pdf-footer">
+    <div class="pdf-footer-left">Acest raport este o simulare orientativă. Rezultatele reale pot varia în funcție de locație, sezonalitate și alți factori. Nu constituie o ofertă fermă sau o garanție de performanță.</div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIG (all financial params — easy to change)
+// ═══════════════════════════════════════════
+const CONFIG = {
+  pretRobot: 67461,
+  feeRobonnement: 8500,
+  valoareReziduala: 10000,
+  dobandaAnuala: 0.15,
+  durataLuni: 60,
+  dpMinimPct: 0.10,
+  serviceFeeLunar: 500,
+  scenariiBauturi: [30, 50, 70, 80, 100, 120, 150, 200]
+};
+
+// ═══════════════════════════════════════════
+// NUMBER FORMATTING (European: 1.234,56)
+// ═══════════════════════════════════════════
+const fmtNum = new Intl.NumberFormat('de-DE', {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0
+});
+
+function formatEUR(val) {
+  const rounded = Math.round(val);
+  const formatted = fmtNum.format(Math.abs(rounded));
+  return (rounded < 0 ? '-' : '') + '€' + formatted;
+}
+
+// ═══════════════════════════════════════════
+// PANOUL STÂNG: Calculul ratei lunare
+// ═══════════════════════════════════════════
+function calculeazaCosturiLunare(upfrontClient) {
+  const { pretRobot, feeRobonnement, valoareReziduala,
+          dobandaAnuala, durataLuni, dpMinimPct, serviceFeeLunar } = CONFIG;
+
+  const disponibilAvans = upfrontClient - feeRobonnement;
+  const avansMinim = pretRobot * dpMinimPct;
+  const avansEfectiv = Math.max(avansMinim, disponibilAvans);
+
+  const sumaFinantata = pretRobot - avansEfectiv - valoareReziduala;
+
+  const r = dobandaAnuala / 12;
+  let rataLeasing;
+  if (sumaFinantata <= 0) {
+    rataLeasing = 0;
+  } else if (r === 0) {
+    rataLeasing = sumaFinantata / durataLuni;
+  } else {
+    rataLeasing = sumaFinantata * r / (1 - Math.pow(1 + r, -durataLuni));
+  }
+
+  const totalLunar = rataLeasing + serviceFeeLunar;
+
+  return {
+    avansEfectiv,
+    sumaFinantata,
+    rataLeasing,
+    serviceFeeLunar,
+    totalLunar
+  };
+}
+
+// ═══════════════════════════════════════════
+// PANOUL DREPT: Calculul profitului
+// ═══════════════════════════════════════════
+function calculeazaProfit(params, costuriRobot) {
+  const {
+    bauturiZi, pretBauturaTva, zileLuna, tvaPct,
+    cogsPct, chirie, utilitati, angajati,
+    upfrontClient
+  } = params;
+
+  const pretNet = pretBauturaTva / (1 + tvaPct);
+  const venitNetLunar = bauturiZi * zileLuna * pretNet;
+
+  const costMateriePrima = venitNetLunar * cogsPct;
+  const costuriOperationale = costMateriePrima + chirie + utilitati + angajati;
+
+  const profitNetLunar = venitNetLunar - costuriOperationale - costuriRobot;
+
+  let recuperareLuni = null;
+  if (profitNetLunar > 0) {
+    recuperareLuni = Math.ceil(upfrontClient / profitNetLunar);
+  }
+
+  const costuriFixe = chirie + utilitati + angajati + costuriRobot;
+  const marjaPerBautura = pretNet * (1 - cogsPct);
+  let breakEven = null;
+  if (marjaPerBautura > 0 && zileLuna > 0) {
+    breakEven = Math.ceil(costuriFixe / (zileLuna * marjaPerBautura));
+  }
+
+  const profitAnual = profitNetLunar * 12;
+
+  return {
+    venitNetLunar,
+    costuriOperationale,
+    costuriRobot,
+    profitNetLunar,
+    recuperareLuni,
+    breakEven,
+    profitAnual
+  };
+}
+
+// ═══════════════════════════════════════════
+// GET INPUTS
+// ═══════════════════════════════════════════
+function getInputs() {
+  return {
+    upfrontClient: parseInt(document.getElementById('upfront-slider').value),
+    bauturiZi: parseInt(document.getElementById('bauturi-slider').value),
+    pretBauturaTva: parseFloat(document.getElementById('pret-bautura').value) || 2.00,
+    zileLuna: parseInt(document.getElementById('zile-luna').value) || 30,
+    tvaPct: (parseFloat(document.getElementById('tva-pct').value) || 19) / 100,
+    cogsPct: (parseFloat(document.getElementById('cogs-pct').value) || 25) / 100,
+    chirie: parseFloat(document.getElementById('chirie').value) || 0,
+    utilitati: parseFloat(document.getElementById('utilitati').value) || 0,
+    angajati: parseFloat(document.getElementById('angajati').value) || 0
+  };
+}
+
+// ═══════════════════════════════════════════
+// UPDATE UI
+// ═══════════════════════════════════════════
+function updateSliderBackground(slider) {
+  const min = parseFloat(slider.min);
+  const max = parseFloat(slider.max);
+  const val = parseFloat(slider.value);
+  const pct = ((val - min) / (max - min)) * 100;
+  slider.style.background = `linear-gradient(to right, var(--navy) 0%, var(--navy) ${pct}%, rgba(20,20,105,0.06) ${pct}%, rgba(20,20,105,0.06) 100%)`;
+}
+
+function recalculeaza() {
+  const inputs = getInputs();
+
+  // Left panel
+  const robot = calculeazaCosturiLunare(inputs.upfrontClient);
+  document.getElementById('upfront-display').textContent = formatEUR(inputs.upfrontClient);
+  document.getElementById('total-lunar-display').textContent = formatEUR(robot.totalLunar);
+
+  // Right panel
+  document.getElementById('bauturi-display').textContent = inputs.bauturiZi;
+
+  if (inputs.bauturiZi <= 0) {
+    document.getElementById('venit-display').textContent = '—';
+    document.getElementById('costuri-display').textContent = '—';
+    document.getElementById('profit-display').textContent = '—';
+    document.getElementById('recuperare-display').textContent = '—';
+    document.getElementById('breakeven-display').textContent = '—';
+    document.getElementById('profit5-display').textContent = '—';
+    return;
+  }
+
+  const profit = calculeazaProfit(inputs, robot.totalLunar);
+
+  document.getElementById('venit-display').textContent = formatEUR(profit.venitNetLunar);
+  document.getElementById('costuri-display').textContent = formatEUR(profit.costuriOperationale + profit.costuriRobot);
+
+  // Profit block
+  const profitBlock = document.getElementById('profit-block');
+  const profitDisplay = document.getElementById('profit-display');
+  profitDisplay.textContent = formatEUR(profit.profitNetLunar);
+  if (profit.profitNetLunar >= 0) {
+    profitBlock.className = 'big-result profit-positive';
+  } else {
+    profitBlock.className = 'big-result profit-negative';
+  }
+
+  // Metric cards
+  const mcardProfit5 = document.getElementById('mcard-profit5');
+
+  if (profit.recuperareLuni !== null) {
+    document.getElementById('recuperare-display').textContent = profit.recuperareLuni + ' luni';
+  } else {
+    document.getElementById('recuperare-display').textContent = 'Nu se recuperează';
+  }
+
+  if (profit.breakEven !== null) {
+    document.getElementById('breakeven-display').textContent = profit.breakEven + ' băuturi/zi';
+  } else {
+    document.getElementById('breakeven-display').textContent = '—';
+  }
+
+  document.getElementById('profit5-display').textContent = formatEUR(profit.profitAnual);
+  if (profit.profitAnual >= 0) {
+    mcardProfit5.className = 'mcard recovery';
+  } else {
+    mcardProfit5.className = 'mcard negative';
+  }
+
+  // Chart
+  updateChart(inputs.upfrontClient, profit.profitNetLunar, profit.recuperareLuni);
+
+  // Scenarios table
+  const tbody = document.getElementById('scenarios-body');
+  tbody.innerHTML = '';
+  CONFIG.scenariiBauturi.forEach(bauturi => {
+    const scenariuParams = { ...inputs, bauturiZi: bauturi };
+    const result = calculeazaProfit(scenariuParams, robot.totalLunar);
+    const costuriTotale = result.costuriOperationale + result.costuriRobot;
+    const isActive = bauturi === inputs.bauturiZi;
+
+    const tr = document.createElement('tr');
+    if (isActive) tr.className = 'active';
+
+    const labelCell = isActive ? bauturi + ' băuturi ← actual' : bauturi + ' băuturi';
+    const profitClass = result.profitNetLunar >= 0 ? 'val-pos' : 'val-neg';
+    let recuperareText;
+    if (result.recuperareLuni !== null) {
+      recuperareText = result.recuperareLuni + ' luni';
+    } else {
+      recuperareText = 'Nu se recuperează';
+    }
+    const recuperareClass = result.recuperareLuni !== null ? '' : 'val-neg';
+
+    tr.innerHTML =
+      '<td>' + labelCell + '</td>' +
+      '<td>' + formatEUR(result.venitNetLunar) + '</td>' +
+      '<td>' + formatEUR(costuriTotale) + '</td>' +
+      '<td class="' + profitClass + '">' + formatEUR(result.profitNetLunar) + '</td>' +
+      '<td class="' + recuperareClass + '">' + recuperareText + '</td>';
+
+    tbody.appendChild(tr);
+  });
+}
+
+// ═══════════════════════════════════════════
+// EVENT LISTENERS
+// ═══════════════════════════════════════════
+const upfrontSlider = document.getElementById('upfront-slider');
+const bauturiSlider = document.getElementById('bauturi-slider');
+
+upfrontSlider.addEventListener('input', function() {
+  updateSliderBackground(this);
+  recalculeaza();
+});
+
+bauturiSlider.addEventListener('input', function() {
+  updateSliderBackground(this);
+  recalculeaza();
+});
+
+// All number inputs trigger recalculation
+document.querySelectorAll('.input-field').forEach(function(input) {
+  input.addEventListener('input', recalculeaza);
+  input.addEventListener('change', recalculeaza);
+});
+
+// Advanced toggle
+document.getElementById('advanced-btn').addEventListener('click', function() {
+  const fields = document.getElementById('advanced-fields');
+  const btn = this;
+  if (fields.classList.contains('visible')) {
+    fields.classList.remove('visible');
+    btn.classList.remove('open');
+  } else {
+    fields.classList.add('visible');
+    btn.classList.add('open');
+  }
+});
+
+// ═══════════════════════════════════════════
+// CHART: Cumulative profit over 60 months
+// ═══════════════════════════════════════════
+let profitChart = null;
+
+function genereazaDateGrafic(upfrontClient, profitNetLunar) {
+  const dataPoints = [];
+  let cumulativ = -upfrontClient;
+
+  for (let luna = 0; luna <= 60; luna++) {
+    if (luna === 0) {
+      dataPoints.push({ luna: 0, cumulativ: -upfrontClient });
+    } else {
+      cumulativ += profitNetLunar;
+      dataPoints.push({ luna, cumulativ: Math.round(cumulativ) });
+    }
+  }
+
+  const breakEvenLuna = dataPoints.findIndex(d => d.cumulativ >= 0);
+
+  return {
+    dataPoints,
+    breakEvenLuna: breakEvenLuna >= 0 ? breakEvenLuna : null,
+    profitFinal: dataPoints[60].cumulativ
+  };
+}
+
+function updateChart(upfrontClient, profitNetLunar, recuperareLuni) {
+  const chartContainer = document.getElementById('chart-container');
+  const noRecoveryMsg = document.getElementById('chart-no-recovery');
+  const ctx = document.getElementById('profitChart');
+
+  // KPIs
+  document.getElementById('kpi-investitie').textContent = formatEUR(upfrontClient);
+  document.getElementById('kpi-profit-lunar').textContent = formatEUR(profitNetLunar);
+  const profitTotal5Ani = profitNetLunar * 60 - upfrontClient;
+  document.getElementById('kpi-profit-total').textContent = formatEUR(profitTotal5Ani);
+
+  if (recuperareLuni !== null) {
+    document.getElementById('kpi-breakeven').textContent = 'Luna ' + recuperareLuni;
+  } else {
+    document.getElementById('kpi-breakeven').textContent = '—';
+  }
+
+  // Always show chart
+  chartContainer.style.display = 'block';
+  noRecoveryMsg.style.display = profitNetLunar <= 0 ? 'block' : 'none';
+
+  const grafic = genereazaDateGrafic(upfrontClient, profitNetLunar);
+  const labels = grafic.dataPoints.map(d => d.luna);
+  const values = grafic.dataPoints.map(d => d.cumulativ);
+
+  // Split into positive/negative datasets
+  const negValues = values.map(v => v < 0 ? v : 0);
+  const posValues = values.map(v => v >= 0 ? v : 0);
+
+  if (profitChart) {
+    profitChart.data.labels = labels;
+    profitChart.data.datasets[0].data = negValues;
+    profitChart.data.datasets[1].data = posValues;
+    profitChart._cumulativeValues = values;
+
+    // Update break-even annotation
+    if (grafic.breakEvenLuna !== null) {
+      profitChart.options.plugins.annotation = {
+        annotations: {
+          breakeven: {
+            type: 'line',
+            xMin: grafic.breakEvenLuna,
+            xMax: grafic.breakEvenLuna,
+            borderColor: '#F59E0B',
+            borderWidth: 2,
+            borderDash: [4, 4],
+            label: {
+              display: true,
+              content: 'Luna ' + grafic.breakEvenLuna + ': Break-even!',
+              position: 'start',
+              backgroundColor: '#F59E0B',
+              color: '#fff',
+              font: { size: 11, weight: 'bold', family: 'DM Sans' },
+              padding: { x: 8, y: 4 },
+              borderRadius: 4
+            }
+          }
+        }
+      };
+    } else {
+      profitChart.options.plugins.annotation = { annotations: {} };
+    }
+
+    profitChart.update('none');
+    return;
+  }
+
+  profitChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'Pierdere',
+          data: negValues,
+          borderColor: '#EF4444',
+          backgroundColor: 'rgba(239, 68, 68, 0.12)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: '#EF4444',
+          borderWidth: 2.5
+        },
+        {
+          label: 'Profit',
+          data: posValues,
+          borderColor: '#22C55E',
+          backgroundColor: 'rgba(34, 197, 94, 0.12)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: '#22C55E',
+          borderWidth: 2.5
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(20, 20, 105, 0.95)',
+          titleFont: { family: 'DM Sans', size: 12 },
+          bodyFont: { family: 'DM Mono', size: 13 },
+          padding: 12,
+          cornerRadius: 8,
+          callbacks: {
+            title: function(items) { return 'Luna ' + items[0].label; },
+            label: function(item) {
+              var cv = item.chart._cumulativeValues;
+              if (!cv) return '';
+              return ' ' + formatEUR(cv[item.dataIndex]);
+            }
+          },
+          filter: function(item) {
+            var cv = item.chart._cumulativeValues;
+            if (!cv) return true;
+            return item.datasetIndex === (cv[item.dataIndex] >= 0 ? 1 : 0);
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: {
+            font: { family: 'DM Mono', size: 11 },
+            color: '#8888A0',
+            callback: function(val) {
+              if (val % 12 === 0) return 'An ' + (val / 12);
+              if (val % 6 === 0) return 'L' + val;
+              return '';
+            },
+            maxRotation: 0
+          }
+        },
+        y: {
+          grid: { color: 'rgba(20, 20, 105, 0.04)', drawBorder: false },
+          ticks: {
+            font: { family: 'DM Mono', size: 11 },
+            color: '#8888A0',
+            callback: function(val) { return formatEUR(val); }
+          }
+        }
+      }
+    }
+  });
+  profitChart._cumulativeValues = values;
+}
+
+// ═══════════════════════════════════════════
+// SHARE LINK: Encode/Decode URL params
+// ═══════════════════════════════════════════
+function genereazaShareLink(inputs) {
+  const params = new URLSearchParams({
+    u: inputs.upfrontClient,
+    b: inputs.bauturiZi,
+    p: Math.round(inputs.pretBauturaTva * 100),
+    z: inputs.zileLuna,
+    t: Math.round(inputs.tvaPct * 100),
+    c: Math.round(inputs.cogsPct * 100),
+    ch: inputs.chirie,
+    ut: inputs.utilitati,
+    a: inputs.angajati
+  });
+  return window.location.origin + window.location.pathname + '?' + params.toString();
+}
+
+function citesteParametriDinURL() {
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has('u')) return null;
+
+  return {
+    upfrontClient: parseInt(params.get('u')) || 15000,
+    bauturiZi: parseInt(params.get('b')) || 100,
+    pretBauturaTva: (parseInt(params.get('p')) || 200) / 100,
+    zileLuna: parseInt(params.get('z')) || 30,
+    tvaPct: (parseInt(params.get('t')) || 19) / 100,
+    cogsPct: (parseInt(params.get('c')) || 25) / 100,
+    chirie: parseInt(params.get('ch')) || 0,
+    utilitati: parseInt(params.get('ut')) || 0,
+    angajati: parseInt(params.get('a')) || 0
+  };
+}
+
+function setInputValues(vals) {
+  document.getElementById('upfront-slider').value = vals.upfrontClient;
+  document.getElementById('bauturi-slider').value = vals.bauturiZi;
+  document.getElementById('pret-bautura').value = vals.pretBauturaTva.toFixed(2);
+  document.getElementById('zile-luna').value = vals.zileLuna;
+  document.getElementById('tva-pct').value = Math.round(vals.tvaPct * 100);
+  document.getElementById('cogs-pct').value = Math.round(vals.cogsPct * 100);
+  document.getElementById('chirie').value = vals.chirie;
+  document.getElementById('utilitati').value = vals.utilitati;
+  document.getElementById('angajati').value = vals.angajati;
+}
+
+// ═══════════════════════════════════════════
+// LEAD CAPTURE MODAL
+// ═══════════════════════════════════════════
+let pendingAction = null; // 'pdf' or 'share'
+
+function openModal(action) {
+  pendingAction = action;
+  document.getElementById('lead-modal').classList.add('visible');
+  document.getElementById('lead-name').focus();
+}
+
+function closeModal() {
+  document.getElementById('lead-modal').classList.remove('visible');
+  pendingAction = null;
+}
+
+function submitLead() {
+  var name = document.getElementById('lead-name').value.trim();
+  var email = document.getElementById('lead-email').value.trim();
+  var phone = document.getElementById('lead-phone').value.trim();
+
+  // Validate
+  var valid = true;
+  document.getElementById('lead-name').classList.remove('invalid');
+  document.getElementById('lead-email').classList.remove('invalid');
+
+  if (!name) {
+    document.getElementById('lead-name').classList.add('invalid');
+    valid = false;
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('lead-email').classList.add('invalid');
+    valid = false;
+  }
+  if (!valid) return;
+
+  var btn = document.getElementById('modal-submit-btn');
+  btn.textContent = '⏳ Se procesează...';
+  btn.disabled = true;
+
+  var inputs = getInputs();
+  var robot = calculeazaCosturiLunare(inputs.upfrontClient);
+  var profit = calculeazaProfit(inputs, robot.totalLunar);
+  var link = genereazaShareLink(inputs);
+
+  // Send lead to backend
+  fetch('/calculator/send-lead.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      email: email,
+      phone: phone,
+      params: {
+        upfront: inputs.upfrontClient,
+        bauturi: inputs.bauturiZi,
+        pret: Math.round(inputs.pretBauturaTva * 100),
+        ebitda: Math.round(profit.profitNetLunar),
+        recuperare: profit.recuperareLuni || 'N/A',
+        breakeven: profit.breakEven || 'N/A',
+        link: link
+      }
+    })
+  }).catch(function() {}); // Fire and forget
+
+  var action = pendingAction;
+  closeModal();
+  btn.textContent = 'Continuă →';
+  btn.disabled = false;
+
+  if (action === 'pdf') {
+    doExportPDF(name);
+  } else if (action === 'share') {
+    doCopyShareLink();
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('lead-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Close on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Override button actions
+function exportPDF() { openModal('pdf'); }
+function copyShareLink() { openModal('share'); }
+
+async function doCopyShareLink() {
+  var inputs = getInputs();
+  var link = genereazaShareLink(inputs);
+  var btn = document.getElementById('btn-share');
+
+  try {
+    await navigator.clipboard.writeText(link);
+    btn.textContent = '✓ Link copiat!';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = '🔗 Copiază Link';
+      btn.classList.remove('copied');
+    }, 2000);
+  } catch (err) {
+    prompt('Copiază acest link:', link);
+  }
+}
+
+// ═══════════════════════════════════════════
+// PDF EXPORT (html2canvas based, branded design)
+// ═══════════════════════════════════════════
+function populatePDFTemplate(clientName) {
+  var inputs = getInputs();
+  var robot = calculeazaCosturiLunare(inputs.upfrontClient);
+  var profit = calculeazaProfit(inputs, robot.totalLunar);
+  var costuriOp = inputs.chirie + inputs.utilitati + inputs.angajati;
+
+  document.getElementById('pdf-date').textContent = new Date().toLocaleDateString('ro-RO');
+  document.getElementById('pdf-client-name').textContent = clientName;
+
+  // Params
+  document.getElementById('pdf-avans').textContent = formatEUR(inputs.upfrontClient);
+  document.getElementById('pdf-total-lunar').textContent = formatEUR(robot.totalLunar);
+  document.getElementById('pdf-bauturi').textContent = inputs.bauturiZi;
+  document.getElementById('pdf-pret').textContent = '€' + inputs.pretBauturaTva.toFixed(2).replace('.', ',');
+  document.getElementById('pdf-zile').textContent = inputs.zileLuna;
+  document.getElementById('pdf-cogs').textContent = Math.round(inputs.cogsPct * 100) + '%';
+  document.getElementById('pdf-costuri-op').textContent = formatEUR(costuriOp);
+
+  // Banner
+  document.getElementById('pdf-banner-lunar').textContent = formatEUR(robot.totalLunar);
+  document.getElementById('pdf-banner-ebitda').textContent = formatEUR(profit.profitNetLunar);
+
+  // KPIs
+  document.getElementById('pdf-kpi-recuperare').textContent = profit.recuperareLuni ? profit.recuperareLuni + ' luni' : '—';
+  document.getElementById('pdf-kpi-breakeven').textContent = profit.breakEven ? profit.breakEven + ' băuturi/zi' : '—';
+  document.getElementById('pdf-kpi-anual').textContent = formatEUR(profit.profitAnual);
+
+  // Chart image
+  if (profitChart) {
+    document.getElementById('pdf-chart-img').src = profitChart.toBase64Image('image/png', 1);
+  }
+
+  // Scenarios table
+  var tbody = document.getElementById('pdf-scenarios-body');
+  tbody.innerHTML = '';
+  CONFIG.scenariiBauturi.forEach(function(bauturi) {
+    var sp = Object.assign({}, inputs, { bauturiZi: bauturi });
+    var r = calculeazaProfit(sp, robot.totalLunar);
+    var ct = r.costuriOperationale + r.costuriRobot;
+    var isActive = bauturi === inputs.bauturiZi;
+    var profitClass = r.profitNetLunar >= 0 ? 'pos' : 'neg';
+    var recText = r.recuperareLuni ? r.recuperareLuni + ' luni' : '—';
+    var recClass = r.recuperareLuni ? '' : 'neg';
+
+    var tr = document.createElement('tr');
+    if (isActive) tr.className = 'active';
+    tr.innerHTML =
+      '<td>' + (isActive ? bauturi + ' ← scenariul tău' : bauturi) + '</td>' +
+      '<td>' + formatEUR(r.venitNetLunar) + '</td>' +
+      '<td>' + formatEUR(ct) + '</td>' +
+      '<td class="' + profitClass + '">' + formatEUR(r.profitNetLunar) + '</td>' +
+      '<td class="' + recClass + '">' + recText + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+async function doExportPDF(clientName) {
+  var btn = document.getElementById('btn-pdf');
+  btn.textContent = '⏳ Se generează...';
+  btn.disabled = true;
+
+  try {
+    populatePDFTemplate(clientName);
+
+    var container = document.getElementById('pdf-export-container');
+    // Make visible for html2canvas but visually hidden from user
+    container.style.position = 'fixed';
+    container.style.left = '0';
+    container.style.top = '0';
+    container.style.zIndex = '9999';
+    container.style.visibility = 'visible';
+    container.style.pointerEvents = 'none';
+
+    // Wait for chart image to load and fonts to render
+    await new Promise(function(r) { setTimeout(r, 500); });
+
+    var canvas = await html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#FFFFFF',
+      width: 794,
+      height: container.scrollHeight,
+      windowWidth: 794,
+      logging: false
+    });
+
+    // Hide again
+    container.style.position = 'absolute';
+    container.style.left = '-9999px';
+    container.style.zIndex = '-1';
+    container.style.visibility = '';
+    container.style.pointerEvents = '';
+
+    var { jsPDF } = window.jspdf;
+    var pdf = new jsPDF('p', 'mm', 'a4');
+    var pageW = pdf.internal.pageSize.getWidth();
+    var pageH = pdf.internal.pageSize.getHeight();
+    var imgData = canvas.toDataURL('image/jpeg', 0.95);
+    var imgH = (canvas.height * pageW) / canvas.width;
+
+    // If content fits on one page
+    if (imgH <= pageH) {
+      pdf.addImage(imgData, 'JPEG', 0, 0, pageW, imgH);
+    } else {
+      // Multi-page: slice the canvas
+      var totalPages = Math.ceil(imgH / pageH);
+      for (var p = 0; p < totalPages; p++) {
+        if (p > 0) pdf.addPage();
+        var srcY = p * (canvas.height / totalPages);
+        var sliceH = canvas.height / totalPages;
+
+        var pageCanvas = document.createElement('canvas');
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sliceH;
+        var pctx = pageCanvas.getContext('2d');
+        pctx.drawImage(canvas, 0, srcY, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+        var pageImg = pageCanvas.toDataURL('image/jpeg', 0.95);
+        pdf.addImage(pageImg, 'JPEG', 0, 0, pageW, pageH);
+      }
+    }
+
+    pdf.save('YAM_Simulare_Investitie.pdf');
+  } catch (err) {
+    console.error('PDF export error:', err);
+    alert('Eroare la generarea PDF-ului: ' + err.message);
+  }
+
+  btn.textContent = '📄 Descarcă PDF';
+  btn.disabled = false;
+}
+
+// ═══════════════════════════════════════════
+// INIT: Load from URL params or defaults
+// ═══════════════════════════════════════════
+const urlParams = citesteParametriDinURL();
+if (urlParams) {
+  setInputValues(urlParams);
+}
+
+updateSliderBackground(upfrontSlider);
+updateSliderBackground(bauturiSlider);
+recalculeaza();
+</script>
+
+</body>
+</html>
